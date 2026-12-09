@@ -4,7 +4,7 @@ Site portfólio próprio da Jacyelle, desenvolvedora web freelancer, com foco em
 
 ## Demonstração ao vivo
 
-> O site ainda não foi publicado. Para publicar, crie um repositório vazio no GitHub (por exemplo, `site-portfolio-jacyelle`) e suba estes arquivos; depois ative o GitHub Pages (Settings → Pages → branch `main`, pasta `/`). A demo ficará em `https://jacielefreitas63-tech.github.io/site-portfolio-jacyelle/`.
+> O site está publicado em: https://jacielefreitas63-tech.github.io/site-portifolio-jaciele/
 
 ## O que o site tem
 
