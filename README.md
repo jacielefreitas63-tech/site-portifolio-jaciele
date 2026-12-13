@@ -4,14 +4,14 @@ Site portfólio próprio da Jacyelle, desenvolvedora web freelancer, com foco em
 
 ## Demonstração ao vivo
 
-> O site está publicado em: https://jacielefreitas63-tech.github.io/site-portifolio-jaciele/
+> O site ainda não foi publicado. Para publicar, crie um repositório vazio no GitHub (por exemplo, `site-portfolio-jacyelle`) e suba estes arquivos; depois ative o GitHub Pages (Settings → Pages → branch `main`, pasta `/`). A demo ficará em `https://jacielefreitas63-tech.github.io/site-portfolio-jacyelle/`.
 
 ## O que o site tem
 
 - **Hero:** nome, título "Desenvolvedora web freelancer", botões para ver projetos, chamar no WhatsApp e pedir orçamento
 - **Sobre:** foco em desenvolvimento web, com Ciência de Dados como formação complementar (sem menção a júnior)
 - **Serviços:** landing pages, sites institucionais, lojas online e sistemas de agendamento
-- **Projetos (7):** Site Completo para Clínica, Loja Online Doce Viagem, Sistema de Agendamento Agenda Fácil, Landing Page para Advogado, Landing Page para Clínica Médica, Simulador Kora Sistemas e Calculadora de Precificação — cada um com print, descrição, link para a demo ao vivo e link para o código no GitHub
+- **Projetos (9):** MediRoom (controle de equipamentos hospitalares, projeto em equipe do SoulCode 1000DEVs), Studio Bella (gestão para salão de beleza com painel de dados), Site Completo para Clínica, Loja Online Doce Viagem, Sistema de Agendamento Agenda Fácil, Landing Page para Advogado, Landing Page para Clínica Médica, Simulador Kora Sistemas e Calculadora de Precificação — cada um com print, descrição e link para a demo ao vivo
 - **Como funciona:** 4 passos, da conversa inicial à entrega
 - **Contato:** WhatsApp, e-mail, GitHub e LinkedIn, mais formulário que abre o aplicativo de e-mail do visitante com a mensagem pronta
 
@@ -44,7 +44,7 @@ e acesse `http://localhost:8000`.
 - `style.css` — estilos (mobile-first)
 - `script.js` — menu mobile, ano do rodapé e formulário de contato (mailto)
 - `favicon.svg` — favicon com a letra "J"
-- `images/` — prints dos 7 projetos do portfólio
+- `images/` — prints dos 9 projetos do portfólio
 
 ## Observação
 
