@@ -49,3 +49,5 @@ e acesse `http://localhost:8000`.
 ## Observação
 
 Os projetos apresentados são fictícios ou de demonstração, exceto quando indicado no repositório de cada um. Os prints em `images/` são capturas reais das demos publicadas no GitHub Pages.
+
+Última atualização: dezembro de 2026.
