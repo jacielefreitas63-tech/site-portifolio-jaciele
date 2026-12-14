@@ -11,7 +11,7 @@ Site portfólio próprio da Jacyelle, desenvolvedora web freelancer, com foco em
 - **Hero:** nome, título "Desenvolvedora web freelancer", botões para ver projetos, chamar no WhatsApp e pedir orçamento
 - **Sobre:** foco em desenvolvimento web, com Ciência de Dados como formação complementar (sem menção a júnior)
 - **Serviços:** landing pages, sites institucionais, lojas online e sistemas de agendamento
-- **Projetos (9):** MediRoom (controle de equipamentos hospitalares, projeto em equipe do SoulCode 1000DEVs), Studio Bella (gestão para salão de beleza com painel de dados), Site Completo para Clínica, Loja Online Doce Viagem, Sistema de Agendamento Agenda Fácil, Landing Page para Advogado, Landing Page para Clínica Médica, Simulador Kora Sistemas e Calculadora de Precificação — cada um com print, descrição e link para a demo ao vivo
+- **Projetos (10):** MediRoom (controle de equipamentos hospitalares, projeto em equipe do SoulCode 1000DEVs), Studio Bella (gestão para salão de beleza com painel de dados), AURORA (estúdio criativo fictício em React), Site Completo para Clínica, Loja Online Doce Viagem, Sistema de Agendamento Agenda Fácil, Landing Page para Advogado, Landing Page para Clínica Médica, Simulador Kora Sistemas e Calculadora de Precificação — cada um com print, descrição e link para a demo ao vivo
 - **Como funciona:** 4 passos, da conversa inicial à entrega
 - **Contato:** WhatsApp, e-mail, GitHub e LinkedIn, mais formulário que abre o aplicativo de e-mail do visitante com a mensagem pronta
 
@@ -44,7 +44,7 @@ e acesse `http://localhost:8000`.
 - `style.css` — estilos (mobile-first)
 - `script.js` — menu mobile, ano do rodapé e formulário de contato (mailto)
 - `favicon.svg` — favicon com a letra "J"
-- `images/` — prints dos 9 projetos do portfólio
+- `images/` — prints dos 10 projetos do portfólio
 
 ## Observação
 

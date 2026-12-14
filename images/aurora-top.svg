@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#070b1a"/><stop offset="1" stop-color="#160a2e"/></linearGradient>
+<linearGradient id="au" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2ee6a8"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#ec4899"/></linearGradient>
+<filter id="b"><feGaussianBlur stdDeviation="45"/></filter>
+</defs>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<path d="M-50 260 C 300 80, 600 420, 1250 160 L1250 320 C 700 520, 300 220, -50 420 Z" fill="url(#au)" opacity=".75" filter="url(#b)"/>
+<path d="M-50 380 C 350 220, 700 520, 1250 300 L1250 430 C 750 610, 350 340, -50 520 Z" fill="url(#au)" opacity=".45" filter="url(#b)"/>
+<g fill="#fff"><circle cx="180" cy="110" r="3"/><circle cx="420" cy="70" r="2.5"/><circle cx="760" cy="120" r="3"/><circle cx="1020" cy="80" r="2.5"/><circle cx="920" cy="200" r="2"/><circle cx="260" cy="190" r="2"/></g>
+<text x="80" y="560" font-family="Arial, sans-serif" font-size="92" font-weight="bold" fill="#ffffff">AURORA</text>
+<text x="84" y="615" font-family="Arial, sans-serif" font-size="34" fill="#c4b5fd">Estúdio de Experiências Digitais • React</text>
+</svg>
