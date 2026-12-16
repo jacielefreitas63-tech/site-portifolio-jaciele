@@ -1,6 +1,6 @@
-# Eryck ✂ Salão do Dan — Landing Page de Agendamento
+# Eryck — Landing Page de Agendamento
 
-Landing page de agendamento para o cabeleireiro **Eryck**, do **Salão do Dan** (Itaquaquecetuba/SP).
+Landing page de agendamento do cabeleireiro **Eryck** (Itaquaquecetuba/SP).
 
 ## O que a página faz
 
