@@ -1,4 +1,4 @@
-/* ===== Salão do Dam — agendamento via WhatsApp ===== */
+/* ===== Eryck · Salão do Dan — agendamento via WhatsApp ===== */
 (function () {
   'use strict';
 
@@ -107,7 +107,7 @@
   function montarHoras() {
     elHoras.innerHTML = '';
     if (!estado.servico) {
-      elHoras.innerHTML = '<p class="dica">Escolha um serviço primeiro pra ver os horários. 👆</p>';
+      elHoras.innerHTML = '<p class="dica">Escolha um serviço primeiro pra ver os horários.</p>';
       return;
     }
     for (var t = ABERTURA; t <= estado.servico.ultimoInicio; t += INTERVALO) {
@@ -135,7 +135,7 @@
       var aviso = document.createElement('p');
       aviso.className = 'dica';
       aviso.style.width = '100%';
-      aviso.textContent = 'Luzes leva mais tempo, por isso o último horário pra começar é 15h30. ✨';
+      aviso.textContent = 'Luzes leva mais tempo, por isso o último horário pra começar é 15h30.';
       elHoras.appendChild(aviso);
     }
   }
@@ -164,12 +164,12 @@
         elResumo.appendChild(val);
       });
       if (!nome) {
-        elResumo.appendChild(document.createTextNode(' — agora é só colocar seu nome. 😊'));
+        elResumo.appendChild(document.createTextNode(' — agora é só colocar seu nome.'));
       }
     } else if (quaseLa) {
-      elResumo.textContent = 'Quase lá! Falta só seu nome. 😊';
+      elResumo.textContent = 'Quase lá! Falta só seu nome.';
     } else {
-      elResumo.textContent = 'Escolha o serviço, o dia e o horário pra confirmar. ✂️';
+      elResumo.textContent = 'Escolha o serviço, o dia e o horário pra confirmar.';
     }
 
     if (completo) {

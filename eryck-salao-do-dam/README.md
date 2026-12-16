@@ -1,11 +1,11 @@
-# Eryck ✂ Salão do Dam — Landing Page de Agendamento
+# Eryck ✂ Salão do Dan — Landing Page de Agendamento
 
-Landing page de agendamento para o cabeleireiro **Eryck**, do **Salão do Dam** (Itaquaquecetuba/SP).
+Landing page de agendamento para o cabeleireiro **Eryck**, do **Salão do Dan** (Itaquaquecetuba/SP).
 
 ## O que a página faz
 
-- Apresentação do Eryck e do salão, com visual de barbearia premium (fundo escuro, dourado e creme).
-- Seção de serviços: **Corte, Degradê, Sobrancelha e Luzes** (sem preços — combinados na hora com o Eryck).
+- Apresentação do Eryck e do salão, com visual jovem de barbearia hype (preto com azul e rosa neon).
+- Seção de serviços: **Corte, Degradê, Sobrancelha e Luzes** (sem preços).
 - Seção "Como funciona" em 3 passos.
 - **Agendamento 100% no navegador** (sem backend):
   1. Cliente escolhe o serviço;
@@ -17,7 +17,7 @@ Landing page de agendamento para o cabeleireiro **Eryck**, do **Salão do Dam** 
 ## Arquivos
 
 - `index.html` — estrutura e conteúdo
-- `styles.css` — visual (mobile-first, paleta escura + dourado)
+- `styles.css` — visual (mobile-first, preto + azul/rosa neon)
 - `script.js` — lógica do agendamento e animações
 
 ## Atendimento
