@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projeto Delivery — Engenharia de Dados | Jacyelle</title>
+<meta name="description" content="Pipeline de dados com PySpark integrando Olist, INMET e OpenStreetMap: 99.441 pedidos, Data Mart e dashboard executivo no Looker Studio.">
+<style>
+  :root{--primary:#4f46e5;--ink:#1e1b4b;--text:#334155;--muted:#64748b;--bg-alt:#f1f5f9;--border:#e2e8f0;--accent:#0d9488}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);line-height:1.65}
+  .wrap{max-width:880px;margin:0 auto;padding:24px 18px 64px}
+  a{color:var(--primary)} .voltar{display:inline-block;margin:10px 0 22px;font-weight:600;text-decoration:none}
+  h1{color:var(--ink);font-size:2rem;line-height:1.25;margin:6px 0 10px}
+  h2{color:var(--ink);margin-top:38px}
+  .sub{font-size:1.12rem;color:var(--muted)}
+  .destaques{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:26px 0}
+  .num{background:var(--bg-alt);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center}
+  .num strong{display:block;font-size:1.7rem;color:var(--accent)}
+  .passo{background:#fff;border:1px solid var(--border);border-left:6px solid var(--accent);border-radius:10px;padding:14px 18px;margin:12px 0}
+  .passo strong{color:var(--ink)}
+  img.painel{width:100%;border:1px solid var(--border);border-radius:12px;margin:14px 0}
+  .tags{color:var(--muted);font-weight:600}
+  .botoes{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:700}
+  .btn-p{background:var(--primary);color:#fff} .btn-o{border:2px solid var(--primary);color:var(--primary)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="voltar" href="../index.html#projetos">← Voltar aos projetos</a>
+  <h1>Projeto Delivery — Engenharia de Dados &amp; Análise de Atrasos</h1>
+  <p class="sub">Pipeline de dados completo que cruza <strong>pedidos de e-commerce</strong>, <strong>clima</strong> e <strong>malha rodoviária</strong> para descobrir o que realmente atrasa uma entrega — e prever atrasos antes que aconteçam.</p>
+
+  <div class="destaques">
+    <div class="num"><strong>99.441</strong> pedidos processados</div>
+    <div class="num"><strong>3 bases</strong> integradas em um Data Mart</div>
+    <div class="num"><strong>3 páginas</strong> de dashboard executivo</div>
+    <div class="num"><strong>PySpark</strong> processamento distribuído</div>
+  </div>
+
+  <h2>O desafio</h2>
+  <p>Entregas atrasam por vários motivos ao mesmo tempo: volume de pedidos, distância, trânsito e até o clima. O desafio foi <strong>juntar três bases de origens completamente diferentes</strong> em uma única base confiável, pronta para análise — o tipo de integração que costuma travar projetos de dados.</p>
+
+  <h2>Como o pipeline funciona</h2>
+  <div class="passo"><strong>1. Pedidos (Olist)</strong> — consolidação das tabelas de pedidos, clientes, itens, avaliações e geolocalização, com métricas de negócio como dias de atraso e marcação de gargalos.</div>
+  <div class="passo"><strong>2. Clima (INMET)</strong> — dados históricos de chuva limpos e normalizados, cruzados com as entregas reais para medir o impacto do clima nos atrasos.</div>
+  <div class="passo"><strong>3. Malha rodoviária (OpenStreetMap)</strong> — grafos de estradas com cálculo de velocidade média e tempo de viagem, particionados por estado para consultas rápidas.</div>
+  <div class="passo"><strong>4. Data Mart</strong> — as três bases integradas em Parquet, com otimizações de desempenho (broadcast join, repartition, partitionBy).</div>
+  <div class="passo"><strong>5. Análise e previsão</strong> — análise exploratória, correlação entre chuva, frete, localização e atraso, e modelo de Machine Learning para previsão de atraso logístico.</div>
+
+  <h2>O painel (Looker Studio)</h2>
+  <p>O resultado final é um dashboard executivo de 3 páginas: visão geral logística com KPIs, análise de causa raiz (clima × tráfego) e matriz de soluções com ações operacionais por faixa de atraso.</p>
+  <img class="painel" src="https://github.com/user-attachments/assets/c69d3c45-7657-43cc-9b3e-e88497c3213f" alt="Página 1 do dashboard: visão geral logística">
+  <img class="painel" src="https://github.com/user-attachments/assets/1de5bfff-0679-4fa9-b7ee-fa2e18be232c" alt="Página 2 do dashboard: análise de causa raiz">
+  <img class="painel" src="https://github.com/user-attachments/assets/cc891f7a-c7a1-4ebd-bf57-11763d3afa0f" alt="Página 3 do dashboard: matriz de soluções e impacto">
+
+  <h2>Resultados</h2>
+  <p>Base final refinada e confiável, sem nulos e inconsistências, pronta para decisão: <strong>99.441 pedidos</strong> cruzados com clima e rotas, mostrando onde estão os gargalos e quais fatores mais pesam no atraso. O projeto foi desenvolvido na <strong>EBAC</strong> e elogiado justamente pela integração das três bases diferentes.</p>
+
+  <p class="tags">Python • PySpark • SQL • Pandas • GeoPandas • OSMnx • Looker Studio • Parquet</p>
+
+  <div class="botoes">
+    <a class="btn btn-p" href="https://github.com/jacielefreitas63-tech/projeto-delivery-logistic" target="_blank" rel="noopener">Ver o código no GitHub</a>
+    <a class="btn btn-o" href="../index.html#contato">Falar comigo</a>
+  </div>
+</div>
+</body>
+</html>
