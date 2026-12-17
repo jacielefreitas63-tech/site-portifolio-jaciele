@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>App de Estudos de Lógica — Jacyelle</title>
+<meta name="description" content="Aplicativo de estudos de lógica de programação e JavaScript: lições completas e 50 perguntas com explicações passo a passo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --roxo:#5b2a86; --roxo-escuro:#452065; --roxo-claro:#f4f0fa; --roxo-medio:#ece4f5;
+    --texto:#1a1a1a; --amarelo-bg:#fff7e6; --amarelo-borda:#e0a800;
+    --verde-bg:#eaf6ec; --verde-borda:#4caf50; --verde-forte:#2e7d32;
+    --vermelho-bg:#fdecec; --vermelho-borda:#d32f2f;
+    --cinza-bg:#f7f7fb; --cinza-borda:#c9c9d4;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{font-size:18px;}
+  body{
+    font-family:"Atkinson Hyperlegible","DejaVu Sans",Arial,sans-serif;
+    color:var(--texto); background:#faf8fc; line-height:1.6;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:0 16px 48px;}
+  header.topo{
+    background:linear-gradient(135deg,var(--roxo),var(--roxo-escuro));
+    color:#fff; padding:28px 16px 24px; text-align:center; margin-bottom:20px;
+  }
+  header.topo h1{font-size:1.7rem; line-height:1.25; margin-bottom:6px;}
+  header.topo p{font-size:1.05rem; opacity:.92;}
+  h2.titulo-tela{color:var(--roxo); font-size:1.45rem; margin:10px 0 14px; line-height:1.3;}
+  .tela{display:none;}
+  .tela.ativa{display:block;}
+
+  /* ---------- progresso geral ---------- */
+  .progresso-geral{
+    background:#fff; border:2px solid var(--roxo-medio); border-radius:14px;
+    padding:18px; margin-bottom:22px;
+  }
+  .progresso-geral .grande{font-size:1.3rem; font-weight:700; color:var(--roxo);}
+  .barra{height:22px; background:#e8e2f2; border-radius:12px; overflow:hidden; margin-top:10px;}
+  .barra > div{height:100%; background:var(--roxo); border-radius:12px; transition:width .4s;}
+  .barra.mini{height:14px; margin-top:6px;}
+
+  /* ---------- cartões de capítulo ---------- */
+  .cap-card{
+    background:#fff; border:2px solid var(--roxo-medio); border-radius:14px;
+    padding:18px; margin-bottom:16px;
+  }
+  .cap-card h3{color:var(--roxo); font-size:1.25rem; line-height:1.3; margin-bottom:2px;}
+  .cap-card .status{font-weight:700;}
+  .cap-card .status.completo{color:var(--verde-forte);}
+  .cap-botoes{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;}
+
+  /* ---------- botões ---------- */
+  .btn{
+    display:inline-block; border:none; cursor:pointer; text-decoration:none;
+    font-family:inherit; font-weight:700; border-radius:12px;
+    padding:16px 22px; font-size:1.08rem; min-height:58px; line-height:1.3;
+    text-align:center;
+  }
+  .btn-roxo{background:var(--roxo); color:#fff;}
+  .btn-roxo:active{background:var(--roxo-escuro);}
+  .btn-claro{background:var(--roxo-claro); color:var(--roxo); border:2px solid var(--roxo);}
+  .btn-cinza{background:#fff; color:#444; border:2px solid var(--cinza-borda);}
+  .btn-grande{display:block; width:100%; margin-top:16px; font-size:1.15rem;}
+  .btn-voltar{margin-bottom:14px;}
+
+  /* ---------- lição (conteúdo da apostila) ---------- */
+  .licao{font-size:1.06rem; line-height:1.75;}
+  .licao h3{color:var(--roxo); font-size:1.35rem; margin:30px 0 10px; line-height:1.35;}
+  .licao h3:first-child{margin-top:6px;}
+  .licao h4{color:var(--roxo); font-size:1.15rem; margin:22px 0 8px;}
+  .licao p{margin:10px 0;}
+  .licao ul,.licao ol{margin:10px 0 10px 26px;}
+  .licao li{margin:7px 0;}
+  .licao pre{
+    background:var(--roxo-claro); border-left:5px solid var(--roxo); border-radius:0 8px 8px 0;
+    padding:14px; font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:.92rem;
+    line-height:1.55; white-space:pre-wrap; word-break:break-word; margin:14px 0; overflow-x:auto;
+  }
+  .licao code{font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:.92em; background:#efe9e4; padding:0 4px; border-radius:4px;}
+  .licao pre code{background:transparent; padding:0;}
+  .licao .caixa{background:var(--amarelo-bg); border:2px solid var(--amarelo-borda); border-radius:10px; padding:14px 16px; margin:16px 0;}
+  .licao .dica{background:var(--verde-bg); border:2px solid var(--verde-borda); border-radius:10px; padding:14px 16px; margin:16px 0;}
+  .licao .exercicio{background:var(--cinza-bg); border:2px solid var(--cinza-borda); border-radius:10px; padding:14px 16px; margin:16px 0;}
+  .licao table{border-collapse:collapse; width:100%; margin:14px 0; font-size:.95rem;}
+  .licao th,.licao td{border:1px solid #999; padding:8px 10px; text-align:left; vertical-align:top;}
+  .licao th{background:var(--roxo-medio);}
+
+  /* ---------- quiz ---------- */
+  .quiz-topo{color:var(--roxo); font-weight:700; margin-bottom:4px;}
+  .quiz-pergunta{font-size:1.22rem; font-weight:700; line-height:1.45; margin:8px 0 14px;}
+  .quiz-codigo{
+    background:#2d1b45; color:#f5efff; border-radius:10px; padding:16px;
+    font-family:"DejaVu Sans Mono",Consolas,monospace; font-size:1rem; line-height:1.55;
+    white-space:pre-wrap; word-break:break-word; margin:0 0 16px;
+  }
+  .simples{
+    background:var(--amarelo-bg); border:2px solid var(--amarelo-borda); border-radius:10px;
+    padding:14px 16px; margin:0 0 18px; font-size:1.05rem;
+  }
+  .simples strong{color:#8a6100;}
+  .opcao{
+    display:block; width:100%; text-align:left; cursor:pointer;
+    font-family:inherit; font-size:1.1rem; font-weight:700; line-height:1.4;
+    background:#fff; color:var(--texto); border:2px solid var(--roxo);
+    border-radius:12px; padding:16px; margin-bottom:12px; min-height:60px;
+  }
+  .opcao:disabled{cursor:default; opacity:1;}
+  .opcao.certa{background:var(--verde-bg); border-color:var(--verde-borda); color:var(--verde-forte);}
+  .opcao.errada{background:var(--vermelho-bg); border-color:var(--vermelho-borda); color:#8f1d1d;}
+  .explicacao{display:none; margin-top:18px;}
+  .explicacao.visivel{display:block;}
+  .explicacao .veredito{font-size:1.25rem; font-weight:700; margin-bottom:10px;}
+  .explicacao .veredito.ok{color:var(--verde-forte);}
+  .explicacao .veredito.nok{color:#b71c1c;}
+  .explicacao h4{color:var(--roxo); font-size:1.12rem; margin:16px 0 6px;}
+  .explicacao ol,.explicacao ul{margin:6px 0 6px 26px;}
+  .explicacao li{margin:6px 0;}
+  .resuminho{
+    background:var(--roxo-claro); border:2px solid var(--roxo); border-radius:10px;
+    padding:14px 16px; margin-top:16px; font-weight:700; color:var(--roxo-escuro);
+  }
+
+  /* ---------- resultado ---------- */
+  .placar{
+    background:#fff; border:2px solid var(--roxo-medio); border-radius:14px;
+    padding:20px; text-align:center; margin-bottom:18px;
+  }
+  .placar .numero{font-size:2rem; font-weight:700; color:var(--roxo);}
+  .completo-box{
+    background:var(--verde-bg); border:2px solid var(--verde-borda); border-radius:12px;
+    padding:16px; text-align:center; font-weight:700; color:var(--verde-forte);
+    font-size:1.2rem; margin-bottom:18px;
+  }
+  .item-resultado{
+    background:#fff; border:2px solid var(--cinza-borda); border-radius:10px;
+    padding:12px 14px; margin-bottom:10px;
+  }
+  .item-resultado .marca{font-weight:700;}
+  .item-resultado .marca.ok{color:var(--verde-forte);}
+  .item-resultado .marca.nok{color:#b71c1c;}
+  footer.rodape{text-align:center; color:#666; font-size:.92rem; margin-top:34px;}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <h1>App de Estudos de Lógica</h1>
+  <p>Lógica de programação e JavaScript — lição completa e perguntas, capítulo por capítulo.</p>
+</header>
+
+<div class="wrap">
+
+  <!-- ============ TELA INICIAL ============ -->
+  <section class="tela ativa" id="tela-inicial">
+    <div class="progresso-geral">
+      <div class="grande" id="progresso-texto">0 de 50 perguntas certas</div>
+      <div class="barra"><div id="progresso-barra" style="width:0%"></div></div>
+      <p style="margin-top:10px;">Em cada capítulo: primeiro leia a <strong>lição completa</strong> em “Estudar”, depois responda às <strong>5 perguntas</strong>. As que você errar voltam numa rodada de revisão, até ficarem certas. Seu progresso fica salvo neste aparelho.</p>
+    </div>
+    <h2 class="titulo-tela">Capítulos</h2>
+    <div id="lista-capitulos"></div>
+  </section>
+
+  <!-- ============ TELA DA LIÇÃO ============ -->
+  <section class="tela" id="tela-licao">
+    <button class="btn btn-cinza btn-voltar" id="btn-voltar-licao">← Voltar aos capítulos</button>
+    <h2 class="titulo-tela" id="licao-titulo"></h2>
+    <div class="licao" id="licao-conteudo"></div>
+    <button class="btn btn-roxo btn-grande" id="btn-ir-perguntas">Já li a lição — fazer as 5 perguntas →</button>
+    <button class="btn btn-cinza btn-grande" id="btn-voltar-licao-2">← Voltar aos capítulos</button>
+  </section>
+
+  <!-- ============ TELA DO QUIZ ============ -->
+  <section class="tela" id="tela-quiz">
+    <button class="btn btn-cinza btn-voltar" id="btn-sair-quiz">← Sair (o progresso fica salvo)</button>
+    <div class="quiz-topo" id="quiz-topo"></div>
+    <div class="barra mini"><div id="quiz-barra" style="width:0%"></div></div>
+    <div class="quiz-pergunta" id="quiz-pergunta"></div>
+    <pre class="quiz-codigo" id="quiz-codigo" style="display:none"></pre>
+    <div class="simples" id="quiz-simples"></div>
+    <div id="quiz-opcoes"></div>
+    <div class="explicacao" id="quiz-explicacao"></div>
+    <button class="btn btn-roxo btn-grande" id="btn-proxima" style="display:none">Próxima pergunta →</button>
+  </section>
+
+  <!-- ============ TELA DE RESULTADO ============ -->
+  <section class="tela" id="tela-resultado">
+    <h2 class="titulo-tela" id="resultado-titulo"></h2>
+    <div class="placar">
+      <div class="numero" id="resultado-placar"></div>
+      <div id="resultado-frase"></div>
+    </div>
+    <div class="completo-box" id="resultado-completo" style="display:none">Capítulo completo! Você já acertou as 5 perguntas deste capítulo. Parabéns!</div>
+    <div id="resultado-lista"></div>
+    <button class="btn btn-roxo btn-grande" id="btn-revisao" style="display:none">Estudar as que faltam (rodada de revisão)</button>
+    <button class="btn btn-claro btn-grande" id="btn-reler">Ler a lição de novo</button>
+    <button class="btn btn-cinza btn-grande" id="btn-resultado-inicio">← Voltar aos capítulos</button>
+    <button class="btn btn-cinza btn-grande" id="btn-recomecar">Recomeçar este capítulo (apaga o progresso dele)</button>
+  </section>
+
+  <footer class="rodape">Feito para estudar com calma: leia, preveja o resultado, responda e confira a explicação. Um capítulo de cada vez.</footer>
+</div>
+
+<script src="licoes.js"></script>
+<script src="perguntas.js"></script>
+<script>
+(function(){
+  "use strict";
+  var CHAVE = "appEstudosLogica.v1";
+  var CAPS = [1,2,3,4,5,6,7,8,9,10];
+
+  function carregar(){
+    try{ var d = JSON.parse(localStorage.getItem(CHAVE)); if(d && d.certas) return d; }catch(e){}
+    return {certas:{}};
+  }
+  function salvar(){ try{ localStorage.setItem(CHAVE, JSON.stringify(estado)); }catch(e){} }
+  var estado = carregar();
+
+  function perguntasDoCap(cap){ return window.PERGUNTAS.filter(function(q){ return q.cap === cap; }); }
+  function certasDoCap(cap){
+    return perguntasDoCap(cap).filter(function(q){ return estado.certas[q.id]; }).length;
+  }
+  function totalCertas(){
+    return window.PERGUNTAS.filter(function(q){ return estado.certas[q.id]; }).length;
+  }
+
+  var telas = ["tela-inicial","tela-licao","tela-quiz","tela-resultado"];
+  function mostrar(id){
+    telas.forEach(function(t){ document.getElementById(t).classList.toggle("ativa", t === id); });
+    window.scrollTo(0,0);
+  }
+
+  /* ---------- tela inicial ---------- */
+  function renderInicio(){
+    var total = totalCertas();
+    document.getElementById("progresso-texto").textContent = total + " de 50 perguntas certas";
+    document.getElementById("progresso-barra").style.width = (total * 2) + "%";
+    var lista = document.getElementById("lista-capitulos");
+    lista.innerHTML = "";
+    CAPS.forEach(function(cap){
+      var n = certasDoCap(cap);
+      var card = document.createElement("div");
+      card.className = "cap-card";
+      var completo = n === 5;
+      card.innerHTML =
+        "<h3>" + window.TITULOS_CAPITULOS[cap] + "</h3>" +
+        "<div class='status" + (completo ? " completo" : "") + "'>" +
+          (completo ? "Capítulo completo — 5 de 5 certas" : n + " de 5 perguntas certas") + "</div>" +
+        "<div class='barra mini'><div style='width:" + (n * 20) + "%'></div></div>" +
+        "<div class='cap-botoes'>" +
+          "<button class='btn btn-roxo' data-acao='estudar' data-cap='" + cap + "'>Estudar a lição</button>" +
+          "<button class='btn btn-claro' data-acao='perguntas' data-cap='" + cap + "'>" +
+            (n === 0 ? "Fazer as 5 perguntas" : (completo ? "Refazer as perguntas" : "Continuar as perguntas")) + "</button>" +
+        "</div>";
+      lista.appendChild(card);
+    });
+    lista.querySelectorAll("button[data-acao]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var cap = parseInt(b.getAttribute("data-cap"), 10);
+        if(b.getAttribute("data-acao") === "estudar"){ abrirLicao(cap); }
+        else{ iniciarRodada(cap, perguntasDoCap(cap).map(function(q){ return q.id; })); }
+      });
+    });
+  }
+
+  /* ---------- lição ---------- */
+  var capAtual = null;
+  function abrirLicao(cap){
+    capAtual = cap;
+    document.getElementById("licao-titulo").textContent = window.TITULOS_CAPITULOS[cap];
+    document.getElementById("licao-conteudo").innerHTML = window.LICOES[cap];
+    mostrar("tela-licao");
+  }
+  document.getElementById("btn-voltar-licao").addEventListener("click", function(){ renderInicio(); mostrar("tela-inicial"); });
+  document.getElementById("btn-voltar-licao-2").addEventListener("click", function(){ renderInicio(); mostrar("tela-inicial"); });
+  document.getElementById("btn-ir-perguntas").addEventListener("click", function(){
+    iniciarRodada(capAtual, perguntasDoCap(capAtual).map(function(q){ return q.id; }));
+  });
+
+  /* ---------- quiz ---------- */
+  var rodada = null; // {cap, ids:[], idx, acertos, respostas:{id:bool}}
+  function iniciarRodada(cap, ids){
+    capAtual = cap;
+    rodada = {cap: cap, ids: ids.slice(), idx: 0, acertos: 0, respostas: {}};
+    mostrarPergunta();
+    mostrar("tela-quiz");
+  }
+  function perguntaAtual(){
+    var id = rodada.ids[rodada.idx];
+    return window.PERGUNTAS.filter(function(q){ return q.id === id; })[0];
+  }
+  function mostrarPergunta(){
+    var q = perguntaAtual();
+    document.getElementById("quiz-topo").textContent =
+      window.TITULOS_CAPITULOS[rodada.cap] + " — pergunta " + (rodada.idx + 1) + " de " + rodada.ids.length;
+    document.getElementById("quiz-barra").style.width = (rodada.idx / rodada.ids.length * 100) + "%";
+    document.getElementById("quiz-pergunta").textContent = q.pergunta;
+    var cod = document.getElementById("quiz-codigo");
+    if(q.codigo){ cod.style.display = "block"; cod.textContent = q.codigo; }
+    else{ cod.style.display = "none"; cod.textContent = ""; }
+    document.getElementById("quiz-simples").innerHTML = "<strong>Em palavras simples:</strong> " + q.simples;
+    var box = document.getElementById("quiz-opcoes");
+    box.innerHTML = "";
+    q.opcoes.forEach(function(op, i){
+      var b = document.createElement("button");
+      b.className = "opcao";
+      b.textContent = op;
+      b.addEventListener("click", function(){ responder(i); });
+      box.appendChild(b);
+    });
+    var exp = document.getElementById("quiz-explicacao");
+    exp.className = "explicacao"; exp.innerHTML = "";
+    document.getElementById("btn-proxima").style.display = "none";
+  }
+  function responder(escolha){
+    var q = perguntaAtual();
+    var acertou = escolha === q.certa;
+    rodada.respostas[q.id] = acertou;
+    if(acertou){ rodada.acertos++; estado.certas[q.id] = true; salvar(); }
+    var botoes = document.querySelectorAll("#quiz-opcoes .opcao");
+    botoes.forEach(function(b, i){
+      b.disabled = true;
+      if(i === q.certa){ b.classList.add("certa"); }
+      else if(i === escolha){ b.classList.add("errada"); }
+    });
+    var html = "<div class='veredito " + (acertou ? "ok" : "nok") + "'>" +
+      (acertou ? "Muito bem! Você acertou." : "Não foi dessa vez — olha a explicação com calma:") + "</div>";
+    html += "<h4>Passo a passo da resposta certa:</h4><ol>";
+    q.passos.forEach(function(p){ html += "<li>" + p + "</li>"; });
+    html += "</ol><h4>Por que as outras não são a certa:</h4><ul>";
+    Object.keys(q.erradas).forEach(function(k){
+      var i = parseInt(k, 10);
+      html += "<li><strong>“" + q.opcoes[i] + "”</strong> — " + q.erradas[k] + "</li>";
+    });
+    html += "</ul><div class='resuminho'>Resumindo: " + q.resumo + "</div>";
+    var exp = document.getElementById("quiz-explicacao");
+    exp.innerHTML = html;
+    exp.classList.add("visivel");
+    var prox = document.getElementById("btn-proxima");
+    prox.textContent = rodada.idx === rodada.ids.length - 1 ? "Ver o resultado →" : "Próxima pergunta →";
+    prox.style.display = "block";
+    prox.scrollIntoView({behavior:"smooth", block:"nearest"});
+  }
+  document.getElementById("btn-proxima").addEventListener("click", function(){
+    rodada.idx++;
+    if(rodada.idx < rodada.ids.length){ mostrarPergunta(); window.scrollTo(0,0); }
+    else{ mostrarResultado(); }
+  });
+  document.getElementById("btn-sair-quiz").addEventListener("click", function(){ renderInicio(); mostrar("tela-inicial"); });
+
+  /* ---------- resultado ---------- */
+  function mostrarResultado(){
+    var cap = rodada.cap;
+    document.getElementById("resultado-titulo").textContent = window.TITULOS_CAPITULOS[cap] + " — resultado";
+    document.getElementById("resultado-placar").textContent = rodada.acertos + " de " + rodada.ids.length;
+    document.getElementById("resultado-frase").textContent =
+      rodada.acertos === rodada.ids.length ? "acertos nesta rodada. Excelente!" : "acertos nesta rodada. As que faltam voltam na revisão — é assim que se aprende.";
+    var completo = certasDoCap(cap) === 5;
+    document.getElementById("resultado-completo").style.display = completo ? "block" : "none";
+    var lista = document.getElementById("resultado-lista");
+    lista.innerHTML = "";
+    rodada.ids.forEach(function(id){
+      var q = window.PERGUNTAS.filter(function(x){ return x.id === id; })[0];
+      var ok = rodada.respostas[id];
+      var div = document.createElement("div");
+      div.className = "item-resultado";
+      div.innerHTML = "<span class='marca " + (ok ? "ok" : "nok") + "'>" + (ok ? "✓ Certa" : "✗ Para revisar") + "</span> — " + q.pergunta;
+      lista.appendChild(div);
+    });
+    var faltam = perguntasDoCap(cap).filter(function(q){ return !estado.certas[q.id]; });
+    var btnRev = document.getElementById("btn-revisao");
+    if(faltam.length > 0){
+      btnRev.style.display = "block";
+      btnRev.textContent = "Estudar as que faltam (" + faltam.length + ") — rodada de revisão";
+      btnRev.onclick = function(){ iniciarRodada(cap, faltam.map(function(q){ return q.id; })); };
+    } else { btnRev.style.display = "none"; }
+    mostrar("tela-resultado");
+  }
+  document.getElementById("btn-reler").addEventListener("click", function(){ abrirLicao(capAtual); });
+  document.getElementById("btn-resultado-inicio").addEventListener("click", function(){ renderInicio(); mostrar("tela-inicial"); });
+  document.getElementById("btn-recomecar").addEventListener("click", function(){
+    if(!window.confirm("Apagar o progresso deste capítulo e começar do zero?")) return;
+    perguntasDoCap(capAtual).forEach(function(q){ delete estado.certas[q.id]; });
+    salvar(); renderInicio(); mostrar("tela-inicial");
+  });
+
+  renderInicio();
+})();
+</script>
+</body>
+</html>
